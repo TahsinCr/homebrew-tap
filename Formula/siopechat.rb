@@ -1,16 +1,15 @@
 class Siopechat < Formula
   desc "Textual split-pane terminal workspace for SiopeChat"
   homepage "https://github.com/TahsinCr/siopechat"
-  url "https://files.pythonhosted.org/packages/source/s/siopechat/siopechat-2.0.0.tar.gz"
-  sha256 "76c665c9af310ca1afa290187b607ac340753cb7e3f15a9e9e04123929acf5b6"
+  url "https://files.pythonhosted.org/packages/source/s/siopechat/siopechat-2.1.0.tar.gz"
+  sha256 "e76203ab6a797b499e7fd343b3010dc0201d3abd28e31ba40edd2b495144e125"
   license "GPL-3.0-only"
 
   depends_on "python@3.12"
-  depends_on "uv" => :build
 
   def install
-    system "uv", "venv", libexec, "--python", Formula["python@3.12"].opt_bin/"python3.12"
-    system "uv", "pip", "install", "--python", libexec/"bin/python", buildpath
+    system Formula["python@3.12"].opt_bin/"python3.12", "-m", "venv", libexec
+    system libexec/"bin/python", "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check", buildpath
     (bin/"siopechat").write <<~EOS
       #!/bin/sh
       export SIOPECHAT_INSTALL_METHOD="${SIOPECHAT_INSTALL_METHOD:-homebrew}"
