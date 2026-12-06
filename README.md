@@ -1,17 +1,19 @@
 # TahsinCr Homebrew Tap
 
-Official Homebrew tap for [SiopeChat](https://github.com/TahsinCr/siopechat).
+Official Homebrew tap for [SiopeChat](https://github.com/TahsinCr/siopechat) and [SiopeChat MCP](https://github.com/TahsinCr/siopechat-mcp).
 
 ## Install
 
 ```sh
 brew install TahsinCr/tap/siopechat
+brew install TahsinCr/tap/siopechat-mcp
 ```
 
 ## Run
 
 ```sh
 siopechat
+siopechat-mcp --help
 ```
 
 ## Upgrade
@@ -19,12 +21,13 @@ siopechat
 ```sh
 brew update
 brew upgrade TahsinCr/tap/siopechat
+brew upgrade TahsinCr/tap/siopechat-mcp
 ```
 
 ## Uninstall
 
 ```sh
-brew uninstall siopechat
+brew uninstall siopechat siopechat-mcp
 brew untap TahsinCr/tap
 ```
 
